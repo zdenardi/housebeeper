@@ -1,4 +1,4 @@
-#Housebeeper
+# Housebeeper
 
 Fun side project to utilize ntfy and flask to send messages one handed via PWA. Made because we have a thousand fans on and I can't hear my wife across the apartment. 
 

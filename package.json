@@ -1,0 +1,41 @@
+{
+  "name": "housebeeper",
+  "version": "1.0.0",
+  "description": "Fun side project to utilize ntfy and flask to send messages one handed via PWA. Made because we have a thousand fans on and I can't hear my wife across the apartment.",
+  "main": "service-worker.js",
+  "dependencies": {
+    "detect-libc": "^2.1.2",
+    "enhanced-resolve": "^5.24.0",
+    "fdir": "^6.5.0",
+    "fsevents": "^2.3.3",
+    "graceful-fs": "^4.2.11",
+    "jiti": "^2.7.0",
+    "lightningcss": "^1.32.0",
+    "lightningcss-darwin-arm64": "^1.32.0",
+    "magic-string": "^0.30.21",
+    "nanoid": "^3.3.12",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.4",
+    "postcss": "^8.5.15",
+    "rolldown": "^1.0.3",
+    "source-map-js": "^1.2.1",
+    "tailwindcss": "^4.3.0",
+    "tapable": "^2.3.3",
+    "tinyglobby": "^0.2.17",
+    "vite": "^8.0.16"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://192.168.0.234:3002/zdenardi/housebeeper"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0"
+  }
+}

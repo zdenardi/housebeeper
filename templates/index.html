@@ -4,11 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json">
+    <link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='dist/output.css') }}"
+>
     <title>House Beeper</title>
 </head>
 <body>
-    <h1>Welcome to My PWA</h1>
+    <h1 class="text-4xl font-bold text-red-400">
+  House Beeper
+</h1>
+    <h1>Press button for help</h1>
+    <button onClick=sendHelp()
+    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
+  Send Alert
+</button>
+    
     <script>
+        const sendHelp = ()=>{
+            fetch('/send', {
+                headers:{
+                    "Content-Type":"application/json"
+                },
+            method: 'POST',
+            body: JSON.stringify({msg:"Get Zach"})
+})
+        }
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('service-worker.js')
                 .then(() => console.log('Service Worker Registered'))

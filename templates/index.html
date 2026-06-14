@@ -1,40 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="/manifest.json">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/messageService.js"></script>
+    <script src="/static/js/buttonMaker.js"></script>
     <link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='dist/output.css') }}"
->
+      rel="stylesheet"
+      href="{{ url_for('static', filename='dist/output.css') }}"
+    />
     <title>House Beeper</title>
-</head>
-<body>
-    <h1 class="text-4xl font-bold text-red-400">
-  House Beeper
-</h1>
-    <h1>Press button for help</h1>
-    <button onClick=sendHelp()
-    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">
-  Send Alert
-</button>
-    
+  </head>
+  <body class="min-h-screen flex items-center justify-center bg-gray-50">
+    <div
+      class="w-full max-w-md p-6 sm:p-8 bg-white rounded-xl shadow-2xl space-y-6"
+    >
+      <h1 class="text-4xl font-bold text-red-500 text-center">House Beeper</h1>
+      <p class="text-center text-blue-400">Press button for help</p>
+      <div id="btns" class="flex flex-col justify-center gap-4 pt-4"></div>
+    </div>
+
     <script>
-        const sendHelp = ()=>{
-            fetch('/send', {
-                headers:{
-                    "Content-Type":"application/json"
-                },
-            method: 'POST',
-            body: JSON.stringify({msg:"Get Zach"})
-})
-        }
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js')
-                .then(() => console.log('Service Worker Registered'))
-                .catch(err => console.error('Service Worker Registration Failed', err));
-        }
+      $(document).ready(function () {
+        console.log("page ready!");
+        const btns = [
+          {
+            label: "Get Help",
+            message: "Help",
+          },
+          {
+            label: "Diaper",
+            message: "Need Diapers",
+          },
+          {
+            label: "Water",
+            message: "Need Water",
+          },
+          {
+            label: "Wipes",
+            message: "Need Wipes",
+          },
+        ];
+        $.each(btns, (i, btn) => {
+          btnMaker(btn.label, btn.message, i);
+        });
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .then(() => console.log("Service Worker Registered"))
+          .catch((err) =>
+            console.error("Service Worker Registration Failed", err),
+          );
+      }
     </script>
-</body>
+  </body>
 </html>
